@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Grant Permission</title>
+  </head>
+
+  <body>
+    <h2>Grant Access</h2>
+
+    <p>This application wants permission to access:</p>
+
+    <ul id="scopeList"></ul>
+
+    <form action="/oauth/consent" method="POST">
+      <input type="hidden" name="client_id" id="client_id" />
+      <input type="hidden" name="redirect_uri" id="redirect_uri" />
+      <input type="hidden" name="scope" id="scope" />
+      <input type="hidden" name="state" id="state" />
+      <input type="hidden" name="user_id" id="user_id" />
+
+      <button type="submit" name="decision" value="allow">Allow</button>
+
+      <button type="submit" name="decision" value="deny">Deny</button>
+    </form>
+
+    <script>
+      const params = new URLSearchParams(window.location.search);
+
+      document.getElementById("client_id").value = params.get("client_id");
+
+      document.getElementById("redirect_uri").value =
+        params.get("redirect_uri");
+
+      document.getElementById("scope").value = params.get("scope");
+
+      document.getElementById("state").value = params.get("state");
+
+      document.getElementById("user_id").value = params.get("user_id");
+
+      const scopes = (params.get("scope") || "").split(" ");
+
+      const ul = document.getElementById("scopeList");
+
+      scopes.forEach((scope) => {
+        if (scope) {
+          const li = document.createElement("li");
+
+          li.innerText = scope;
+
+          ul.appendChild(li);
+        }
+      });
+    </script>
+  </body>
+</html>
