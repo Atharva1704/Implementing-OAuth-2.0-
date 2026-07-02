@@ -156,7 +156,8 @@ export const consent = async (req, res) => {
 
       redirectUri: redirect_uri,
 
-      scope,
+      // scope, For now the value is hardcoded
+      scope: "user:r post:r profile:r",
 
       expiresAt,
 
