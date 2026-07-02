@@ -82,7 +82,7 @@ export const authorize = async (req, res) => {
         message: "Client not found",
       });
     }
-
+    console.log("2 redirect uris are:", client.redirectUri, redirect_uri);
     if (client.redirectUri !== redirect_uri) {
       return res.status(400).json({
         message: "Redirect URI mismatch",

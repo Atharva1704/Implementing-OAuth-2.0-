@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>OAuth Client</title>
+  </head>
+
+  <body>
+    <h1>OAuth 2.0 Demo Client</h1>
+
+    <p>Click below to start the OAuth Authorization Code Flow.</p>
+
+    <button id="loginBtn">Login with OAuth</button>
+    <script>
+      document.getElementById("loginBtn").addEventListener("click", () => {
+        window.location.href = "/login";
+      });
+    </script>
+  </body>
+</html>
